@@ -305,20 +305,22 @@ export function ContactBanner({ settings }: { settings: SiteSettings }) {
     `Hello ${settings.ownerName}, I'd like help choosing a holiday package with ABSM Holidays.`,
   );
   return (
-    <section className="section-tight">
+    <section className="section-band">
       <div className="container">
         <div className="contact-banner">
-          <div style={{ maxWidth: '38rem' }}>
-            <p className="overline">Personal consultation</p>
-            <h2 className="section-title" style={{ marginBottom: 10 }}>
+          <div style={{ maxWidth: '36rem' }}>
+            <p className="overline" style={{ marginBottom: 6 }}>
+              Personal quote
+            </p>
+            <h2 className="section-title" style={{ marginBottom: 8 }}>
               Need help choosing a holiday?
             </h2>
             <p style={{ margin: 0, color: 'var(--body)' }}>
-              Tell {settings.ownerName} your month of travel, group size and pace. You will receive
-              a clear, tailored route and honest inclusions without automated sales funnels.
+              Share your travel month and group size with {settings.ownerName} for a clear route and
+              personal quote.
             </p>
           </div>
-          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <Link to="/contact" className="btn btn-primary">
               Plan a trip
             </Link>

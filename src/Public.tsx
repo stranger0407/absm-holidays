@@ -99,20 +99,20 @@ export function HomePage({
 
   const faqs = [
     {
-      q: 'Why does ABSM Holidays share routes and durations instead of fixed online checkout prices?',
-      a: 'Airfares, hotel categories, school-holiday seasons and room types shift every week. Rather than showing misleading base figures or locking you into an inflexible cart, Sarfaraj quotes exact live options tailored to your dates and group size.',
+      q: 'Why do itineraries show routes and durations instead of instant checkout prices?',
+      a: 'Airfares, hotel categories, and seasonal availability change weekly. Sharing your dates lets Sarfaraj quote exact live options for your group.',
     },
     {
-      q: 'Can we customise the pace, hotel level or starting city of any itinerary?',
-      a: 'Yes. Every day-by-day itinerary on this site is a proven starting route. We regularly add rest days for elders, adjust departures from Ahmedabad, Surat, Mumbai or Delhi, or combine nearby regions.',
+      q: 'Can we adjust the pace, hotels, or departure city?',
+      a: 'Yes. Every itinerary here is a starting point—we routinely adjust hotel categories, add rest days for elders, or arrange departures from your preferred city.',
     },
     {
-      q: 'Do you handle flights, rail tickets, visas, passports and travel insurance together?',
-      a: 'Yes. Whether you book a full holiday or only need visa & forex assistance, flight tickets, cruise cabins, passport guidance or Schengen-compliant travel insurance, everything is coordinated in one place.',
+      q: 'Can we book flights, rail tickets, visas, passports, or insurance separately?',
+      a: 'Yes. Any service on our Travel Services desk can be requested on its own or combined with a holiday package.',
     },
     {
-      q: 'How long does it take to get a quote after submitting an inquiry?',
-      a: 'Every inquiry reaches Sarfaraj Patel directly. Expect a personal response by phone or WhatsApp within a few working hours with clear inclusions, exclusions and stay suggestions.',
+      q: 'How quickly will I hear back after sending an enquiry?',
+      a: 'Every enquiry goes directly to Sarfaraj Patel, with a personal reply on phone or WhatsApp typically within a few working hours.',
     },
   ];
 
@@ -121,7 +121,7 @@ export function HomePage({
       <section className="hero-section">
         <div className="container">
           <div className="hero-grid">
-            <div>
+            <div className="hero-copy">
               <p className="overline">{settings.heroOverline}</p>
               <h1 className="hero-headline">
                 Holidays, planned
@@ -142,7 +142,7 @@ export function HomePage({
               </div>
 
               <div className="hero-phone-note">
-                <span>Direct line:</span>
+                <span>Direct:</span>
                 <a
                   href={`tel:${settings.phoneHref}`}
                   style={{ fontWeight: 600, color: 'var(--ink)' }}
@@ -165,12 +165,9 @@ export function HomePage({
                   src="/images/kashmir.webp"
                   alt="Kashmir valley, Dal Lake shikaras and snow-dusted mountains — illustrative editorial landscape"
                 />
-                <div className="hero-main-caption">
-                  <span>
-                    <strong>Kashmir</strong> · Srinagar → Gulmarg → Pahalgam
-                  </span>
-                  <span>6 days · 5 nights</span>
-                </div>
+              </Link>
+              <Link to="/package/kashmir" className="hero-location-caption">
+                <strong>Kashmir</strong> · Srinagar → Gulmarg → Pahalgam · 6 days
               </Link>
 
               <Link
@@ -180,7 +177,7 @@ export function HomePage({
               >
                 <img
                   src="/images/japan.webp"
-                  alt="Japan Mount Fuji and autumn pagoda — illustrative editorial postcard"
+                  alt="Japan Mount Fuji scenery — illustrative editorial postcard"
                 />
                 <div className="hero-postcard-caption">
                   <strong>Japan</strong>
@@ -192,12 +189,12 @@ export function HomePage({
         </div>
       </section>
 
-      <section className="section-tight section-warm">
+      <section className="section-band section-warm">
         <div className="container">
           <div className="finder-card">
             <div className="finder-top">
               <div>
-                <p className="overline" style={{ marginBottom: 6 }}>
+                <p className="overline" style={{ marginBottom: 4 }}>
                   Holiday finder
                 </p>
                 <h2 className="section-title">Where would you like to go?</h2>
@@ -297,38 +294,29 @@ export function HomePage({
             </div>
           </div>
 
-          <div className="benefits-grid">
-            <div className="benefit-card">
-              <div className="benefit-icon">
-                <UserCheck size={20} />
+          <div className="trust-strip" aria-label="Planning highlights">
+            <div className="trust-item">
+              <UserCheck size={19} strokeWidth={1.8} className="trust-icon" />
+              <div>
+                <strong>Direct with {settings.ownerName}</strong>
+                <span>Personal planning by phone or WhatsApp.</span>
               </div>
-              <h3>Direct support from {settings.ownerName}</h3>
-              <p>
-                Speak with the person planning your trip—not rotating call-centre desks or automated
-                chatbots.
-              </p>
             </div>
 
-            <div className="benefit-card">
-              <div className="benefit-icon">
-                <SlidersHorizontal size={20} />
+            <div className="trust-item">
+              <SlidersHorizontal size={19} strokeWidth={1.8} className="trust-icon" />
+              <div>
+                <strong>Flexible itineraries</strong>
+                <span>Dates, stays, and pace tailored to you.</span>
               </div>
-              <h3>Itineraries built to flex</h3>
-              <p>
-                Adjust hotel categories, flight departure cities, dietary preferences and daily pace
-                before anything is booked.
-              </p>
             </div>
 
-            <div className="benefit-card">
-              <div className="benefit-icon">
-                <Shield size={20} />
+            <div className="trust-item">
+              <Shield size={19} strokeWidth={1.8} className="trust-icon" />
+              <div>
+                <strong>Clear inclusions</strong>
+                <span>Stays, transfers, and exclusions upfront.</span>
               </div>
-              <h3>Clear inclusions upfront</h3>
-              <p>
-                Every quote lists exact stays, transfers, permits and exclusions plainly—with no
-                surprise checkout markups.
-              </p>
             </div>
           </div>
 
@@ -338,13 +326,10 @@ export function HomePage({
                 <Heart size={20} fill="currentColor" />
                 <div>
                   <strong style={{ display: 'block' }}>
-                    You have {savedPublished.length} saved{' '}
+                    {savedPublished.length} saved{' '}
                     {savedPublished.length === 1 ? 'holiday' : 'holidays'} in your shortlist
                   </strong>
-                  <p>
-                    {savedPublished.map((p) => p.destination).join(', ')} — ready whenever you want
-                    a personal quote.
-                  </p>
+                  <p>{savedPublished.map((p) => p.destination).join(', ')}</p>
                 </div>
               </div>
               <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
@@ -377,7 +362,7 @@ export function HomePage({
               <h2 className="section-title">Start with a destination.</h2>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
               <div className="tab-group" role="tablist" aria-label="Featured holiday collections">
                 <button
                   type="button"
@@ -426,7 +411,7 @@ export function HomePage({
 
       <hr className="divider" />
 
-      <section className="section-tight">
+      <section className="section-band">
         <div className="container">
           <div className="section-header-row">
             <div>
@@ -467,26 +452,26 @@ export function HomePage({
         <div className="container">
           <div className="section-header-row">
             <div>
-              <p className="overline">Complete travel desk</p>
+              <p className="overline">Travel desk</p>
               <h2 className="section-title">The rest of your travel, sorted.</h2>
             </div>
             <Link to="/services" className="btn btn-outline btn-sm">
-              <span>Explore all {services.length} services</span>
+              <span>All {services.length} services</span>
               <ArrowRight size={16} />
             </Link>
           </div>
 
-          <div className="service-rows-grid">
+          <div className="services-compact-grid">
             {services.map((svc) => (
-              <Link key={svc.id} to={`/service/${svc.id}`} className="service-row-card">
-                <div className="service-icon-box">
-                  <ServiceIcon name={svc.icon} />
+              <Link key={svc.id} to={`/service/${svc.id}`} className="service-compact-card">
+                <div className="service-compact-top">
+                  <div className="service-icon-box">
+                    <ServiceIcon name={svc.icon} size={20} />
+                  </div>
+                  <ArrowRight size={16} className="service-compact-arrow" />
                 </div>
-                <div className="service-row-content">
-                  <h3>{svc.name}</h3>
-                  <p className="service-row-subtitle">{svc.subtitle}</p>
-                  <p className="service-row-desc">{svc.description}</p>
-                </div>
+                <h3>{svc.name}</h3>
+                <p>{svc.subtitle}</p>
               </Link>
             ))}
           </div>
@@ -499,22 +484,22 @@ export function HomePage({
             <div className="owner-photo-frame">
               <img
                 src="/images/about-planning.webp"
-                alt="Handcrafted travel planning desk — illustrative editorial photograph"
+                alt="Dal Lake wooden shikara boats and snowy mountains — illustrative photograph"
                 loading="lazy"
               />
             </div>
 
             <div>
-              <p className="overline">Owner-led travel planning</p>
-              <h2 className="editorial-title" style={{ marginBottom: 18 }}>
-                Planned personally with {settings.ownerName}.
+              <p className="overline">Planned personally</p>
+              <h2 className="editorial-title" style={{ marginBottom: 14 }}>
+                Speak directly with {settings.ownerName}.
               </h2>
               <p style={{ marginTop: 0, fontSize: '1.0625rem' }}>{settings.ownerStory}</p>
-              <p style={{ color: 'var(--muted)' }}>{settings.responsePromise}</p>
+              <p style={{ color: 'var(--muted)', marginBottom: 22 }}>{settings.responsePromise}</p>
 
-              <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 22 }}>
+              <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
                 <Link to="/about" className="btn btn-outline">
-                  Read how we plan trips
+                  How planning works
                 </Link>
                 <a href={`tel:${settings.phoneHref}`} className="btn btn-olive">
                   <Phone size={17} />
@@ -528,11 +513,11 @@ export function HomePage({
 
       <hr className="divider" />
 
-      <section className="section-tight">
-        <div className="container" style={{ maxWidth: '900px' }}>
-          <p className="overline">Common questions</p>
-          <h2 className="section-title" style={{ marginBottom: 24 }}>
-            Good to know before you enquire.
+      <section className="section-band">
+        <div className="container" style={{ maxWidth: '880px' }}>
+          <p className="overline">FAQs</p>
+          <h2 className="section-title" style={{ marginBottom: 20 }}>
+            Common questions before you enquire.
           </h2>
 
           <div className="faq-list">
@@ -652,24 +637,23 @@ export function DestinationsPage({
 
   return (
     <>
-      <section className="section-tight section-warm">
+      <section className="page-header">
         <div className="container">
-          <p className="overline">{savedParam ? 'Personal shortlist' : 'Holiday catalogue'}</p>
-          <div className="section-header-row" style={{ marginBottom: 0 }}>
+          <div className="page-header-row">
             <div>
-              <h1 className="editorial-title">
+              <h1 className="page-header-title">
                 {savedParam
-                  ? 'Your saved holidays'
+                  ? 'Saved holidays'
                   : categoryParam === 'Domestic'
                     ? 'India holidays'
                     : categoryParam === 'International'
                       ? 'International holidays'
                       : 'All holiday destinations'}
               </h1>
-              <p style={{ margin: '10px 0 0', color: 'var(--body)', maxWidth: '42rem' }}>
+              <p className="page-header-sub">
                 {savedParam
-                  ? 'Your shortlisted trips stay saved in this browser. Share them directly with Sarfaraj on WhatsApp when you are ready for pricing and dates.'
-                  : 'Explore 26 sample routes across India and abroad. Save favourites to compare, or ask Sarfaraj to tailor any itinerary.'}
+                  ? 'Your browser shortlist — share with Sarfaraj on WhatsApp when ready.'
+                  : 'Compare routes and durations, save favourites, or request a tailored quote.'}
               </p>
             </div>
 
@@ -681,9 +665,9 @@ export function DestinationsPage({
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-olive"
+                className="btn btn-olive btn-sm"
               >
-                <MessageCircle size={18} />
+                <MessageCircle size={17} />
                 <span>Discuss my shortlist</span>
               </a>
             )}
@@ -691,7 +675,7 @@ export function DestinationsPage({
         </div>
       </section>
 
-      <section className="section-tight">
+      <section className="page-body">
         <div className="container">
           <div className="filters-panel">
             <div className="filters-row">
@@ -1184,48 +1168,58 @@ export function ServicesPage({ data }: { data: BootstrapPayload }) {
   const { services, settings } = data;
   return (
     <>
-      <section className="section-tight section-warm">
+      <section className="page-header">
         <div className="container">
-          <p className="overline">Travel services</p>
-          <h1 className="editorial-title" style={{ marginBottom: 12 }}>
-            Everything around the itinerary, handled.
-          </h1>
-          <p className="lead-copy" style={{ maxWidth: '44rem' }}>
-            From standalone flight tickets and hotel reservations to cruises, passport applications,
-            travel insurance and tourist visas, reach {settings.ownerName} for reliable end-to-end
-            help.
-          </p>
+          <div className="page-header-row">
+            <div>
+              <h1 className="page-header-title">Travel services</h1>
+              <p className="page-header-sub">
+                Hotels, flights, rail/bus, cruises, passports, insurance, and visas handled by{' '}
+                {settings.ownerName}.
+              </p>
+            </div>
+            <Link to="/contact" className="btn btn-primary btn-sm">
+              Request assistance
+            </Link>
+          </div>
         </div>
       </section>
 
-      <section className="section-tight">
+      <section className="page-body">
         <div className="container">
-          <div className="service-rows-grid">
+          <div className="services-visual-grid">
             {services.map((svc) => (
-              <Link key={svc.id} to={`/service/${svc.id}`} className="service-row-card">
-                <div className="service-icon-box">
-                  <ServiceIcon name={svc.icon} />
-                </div>
-                <div className="service-row-content">
-                  <h3>{svc.name}</h3>
-                  <p className="service-row-subtitle">{svc.subtitle}</p>
-                  <p className="service-row-desc">{svc.description}</p>
-                  <span
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: 5,
-                      marginTop: 10,
-                      fontSize: '0.875rem',
-                      fontWeight: 600,
-                      color: 'var(--olive)',
-                    }}
-                  >
-                    <span>See assistance included</span>
-                    <ArrowRight size={15} />
+              <article key={svc.id} className="service-visual-card">
+                <Link to={`/service/${svc.id}`} className="service-visual-photo">
+                  <img
+                    src={svc.image}
+                    alt={`${svc.name} — illustrative travel image`}
+                    loading="lazy"
+                  />
+                  <span className="service-visual-badge" aria-hidden="true">
+                    <ServiceIcon name={svc.icon} size={20} />
                   </span>
+                </Link>
+
+                <div className="service-visual-body">
+                  <h2 className="service-visual-title">
+                    <Link to={`/service/${svc.id}`}>{svc.name}</Link>
+                  </h2>
+                  <p className="service-visual-sub">{svc.subtitle}</p>
+
+                  <div className="service-visual-actions">
+                    <Link to={`/service/${svc.id}`} className="btn btn-outline btn-sm">
+                      Details
+                    </Link>
+                    <Link
+                      to={`/contact?interest=${encodeURIComponent(svc.name)}`}
+                      className="btn btn-primary btn-sm"
+                    >
+                      Enquire
+                    </Link>
+                  </div>
                 </div>
-              </Link>
+              </article>
             ))}
           </div>
         </div>
@@ -1426,19 +1420,16 @@ export function AboutPage({ data }: { data: BootstrapPayload }) {
 
   return (
     <>
-      <section className="section-tight section-warm">
+      <section className="page-header">
         <div className="container">
-          <p className="overline">About ABSM Holidays</p>
-          <h1 className="editorial-title" style={{ marginBottom: 14 }}>
-            Personal accountability from first question to return flight.
-          </h1>
-          <p className="lead-copy" style={{ maxWidth: '46rem' }}>
-            {settings.tagline} — led personally by {settings.ownerName}.
+          <h1 className="page-header-title">About ABSM Holidays</h1>
+          <p className="page-header-sub">
+            {settings.tagline} · Planned personally with {settings.ownerName}.
           </p>
         </div>
       </section>
 
-      <section className="section">
+      <section className="page-body">
         <div className="container">
           <div className="owner-intro-grid">
             <div>
@@ -1535,20 +1526,17 @@ export function ContactPage({ data }: { data: BootstrapPayload }) {
 
   return (
     <>
-      <section className="section-tight section-warm">
+      <section className="page-header">
         <div className="container">
-          <p className="overline">Plan a trip</p>
-          <h1 className="editorial-title" style={{ marginBottom: 12 }}>
-            Ask {settings.ownerName} for a personal quote.
-          </h1>
-          <p className="lead-copy" style={{ maxWidth: '44rem' }}>
-            Tell us where you want to go, when you are hoping to travel and how many people are in
-            your group. No instant payment or card details are collected on this website.
+          <h1 className="page-header-title">Ask {settings.ownerName} for a personal quote</h1>
+          <p className="page-header-sub">
+            Share your dates and group size. No instant payments or card details are collected
+            online.
           </p>
         </div>
       </section>
 
-      <section className="section-tight">
+      <section className="page-body">
         <div className="container">
           <div className="contact-layout">
             <QuoteForm

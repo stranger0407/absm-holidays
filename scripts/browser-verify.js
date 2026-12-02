@@ -100,6 +100,7 @@ try {
   });
 
   await page.goto(baseUrl, { waitUntil: 'networkidle' });
+  await page.screenshot({ path: 'docs/preview-home-fold-1440.png', fullPage: false });
   await page.screenshot({ path: 'docs/preview-home-1440.png', fullPage: true });
 
   // Verify no horizontal overflow at 1440
@@ -117,6 +118,12 @@ try {
   const finderTabsText = await page.locator('.finder-card').innerText();
   assert.ok(finderTabsText.includes('10') && finderTabsText.includes('16'));
   report.checks.push('Homepage shows 10 India and 16 International counts');
+
+  await page.goto(`${baseUrl}/destinations?category=Domestic`, { waitUntil: 'networkidle' });
+  await page.screenshot({ path: 'docs/preview-destinations-1440.png', fullPage: false });
+
+  await page.goto(`${baseUrl}/services`, { waitUntil: 'networkidle' });
+  await page.screenshot({ path: 'docs/preview-services-1440.png', fullPage: false });
 
   // Search "Munnar" -> opens Kerala
   await page.goto(`${baseUrl}/destinations`, { waitUntil: 'networkidle' });

@@ -188,11 +188,72 @@ export function ensureSeeded(db) {
       db.prepare(
         "INSERT OR REPLACE INTO meta (key, value) VALUES ('seeded_catalog_v1', '1')",
       ).run();
+      db.prepare(
+        "INSERT OR REPLACE INTO meta (key, value) VALUES ('migrated_service_images_v2', '1')",
+      ).run();
+      db.prepare("INSERT OR REPLACE INTO meta (key, value) VALUES ('migrated_copy_v2', '1')").run();
       db.exec('COMMIT');
     } catch (err) {
       db.exec('ROLLBACK');
       throw err;
     }
+  }
+
+  const migratedV2 = db
+    .prepare("SELECT value FROM meta WHERE key = 'migrated_service_images_v2'")
+    .get();
+  if (!migratedV2) {
+    const oldDefaults = {
+      'tour-packages': '/images/kashmir.webp',
+      'hotel-reservation': '/images/rajasthan.webp',
+      'flight-booking': '/images/dubai.webp',
+      'train-bus-booking': '/images/himachal.webp',
+      'cruise-booking': '/images/singapore.webp',
+      'passport-assistance': '/images/about-planning.webp',
+      'travel-insurance': '/images/uzbekistan.webp',
+      'visa-forex': '/images/japan.webp',
+    };
+    const updateImg = db.prepare('UPDATE services SET image = ? WHERE id = ? AND image = ?');
+    for (const svc of INITIAL_SERVICES) {
+      if (oldDefaults[svc.id]) {
+        updateImg.run(svc.image, svc.id, oldDefaults[svc.id]);
+      }
+    }
+    db.prepare(
+      "INSERT OR REPLACE INTO meta (key, value) VALUES ('migrated_service_images_v2', '1')",
+    ).run();
+  }
+
+  const migratedCopyV2 = db.prepare("SELECT value FROM meta WHERE key = 'migrated_copy_v2'").get();
+  if (!migratedCopyV2) {
+    const oldSubtitles = {
+      'tour-packages': 'Tailor-made holidays paced around your dates and travel style',
+      'hotel-reservation': 'Verified resorts, boutique heritage stays & family rooms',
+      'flight-booking': 'Domestic & international airfares with sensible connections',
+      'train-bus-booking': 'Point-to-point rail reservations and comfortable Volvo coaches',
+      'cruise-booking': 'Ocean sailings, river cruises & family deck holidays',
+      'passport-assistance': 'Guided fresh applications, renewals and appointment preparation',
+      'travel-insurance': 'Medical, baggage and trip-interruption cover tailored to destination',
+      'visa-forex': 'Tourist e-visas, embassy file checks and travel currency support',
+    };
+    const updateSub = db.prepare('UPDATE services SET subtitle = ? WHERE id = ? AND subtitle = ?');
+    const updateDesc = db.prepare(
+      'UPDATE services SET description = ? WHERE id = ? AND subtitle = ?',
+    );
+    for (const svc of INITIAL_SERVICES) {
+      if (oldSubtitles[svc.id]) {
+        updateDesc.run(svc.description, svc.id, oldSubtitles[svc.id]);
+        updateSub.run(svc.subtitle, svc.id, oldSubtitles[svc.id]);
+      }
+    }
+    const oldStory =
+      'ABSM Holidays is led directly by Sarfaraj Patel with a simple rule: listen carefully before suggesting a route. Rather than pushing pre-packaged templates or automated checkout carts, every holiday, hotel, flight, visa and passport request goes through personal conversation so dates, pacing, food preferences and logistics actually fit the people travelling.';
+    db.prepare('UPDATE settings SET value = ? WHERE key = ? AND value = ?').run(
+      INITIAL_SETTINGS.ownerStory,
+      'ownerStory',
+      oldStory,
+    );
+    db.prepare("INSERT OR REPLACE INTO meta (key, value) VALUES ('migrated_copy_v2', '1')").run();
   }
 }
 
