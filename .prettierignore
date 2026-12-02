@@ -1,0 +1,7 @@
+node_modules
+dist
+data
+backups
+package-lock.json
+docs/preview-*.png
+docs/browser-verification.json

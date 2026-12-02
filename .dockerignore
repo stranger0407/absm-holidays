@@ -1,0 +1,10 @@
+node_modules
+dist
+data
+uploads
+backups
+.env
+.env.*
+.git
+docs/preview-*.png
+docs/browser-verification.json

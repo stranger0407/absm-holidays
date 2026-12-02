@@ -1,0 +1,21 @@
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATA_DIR: /app/data
+      UPLOADS_DIR: /app/uploads
+    ports:
+      - '127.0.0.1:${PORT:-3000}:3000'
+    volumes:
+      - absm-db:/app/data
+      - absm-uploads:/app/uploads
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  absm-db:
+  absm-uploads:
