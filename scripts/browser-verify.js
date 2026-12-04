@@ -128,16 +128,16 @@ try {
   // Search "Munnar" -> opens Kerala
   await page.goto(`${baseUrl}/destinations`, { waitUntil: 'networkidle' });
   await page.fill('#cat-search', 'Munnar');
-  await page.waitForTimeout(200);
+  await page.waitForSelector('.catalogue-grid .package-card:has-text("Kerala")');
   const keralaCardText = await page.locator('.catalogue-grid').innerText();
   assert.ok(keralaCardText.includes('Kerala'));
   assert.ok(keralaCardText.includes('Kochi → Munnar → Alleppey'));
   assert.ok(!keralaCardText.includes("Combine Kochi's historic streets"));
   report.checks.push('Catalogue search "Munnar" surfaces Kerala card without summary paragraph');
 
-  await page.click('a:has-text("View itinerary")');
+  await page.click('.catalogue-grid a:has-text("View itinerary")');
   await page.waitForURL('**/package/kerala');
-  await page.waitForLoadState('networkidle');
+  await page.waitForSelector('h1:has-text("Kerala")');
   const detailText = await page.locator('main').innerText();
   assert.ok(
     detailText.includes(
