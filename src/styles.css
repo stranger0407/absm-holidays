@@ -463,6 +463,25 @@ textarea {
   color: var(--accent);
 }
 
+.hero-headline-region {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.3vw, 1.95rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--olive);
+}
+
+.hero-tour-types {
+  margin: 0 0 14px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--olive);
+}
+
 .hero-lead {
   max-width: 34rem;
   margin-bottom: 22px;
@@ -688,38 +707,6 @@ textarea {
   outline: none;
   border-color: var(--olive);
   box-shadow: 0 0 0 3px rgba(41, 55, 46, 0.12);
-}
-
-.quick-links-bar {
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  font-size: 0.875rem;
-  color: var(--muted);
-}
-
-.quick-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface-warm);
-  color: var(--ink);
-  font-weight: 500;
-  transition:
-    border-color 0.15s ease,
-    background-color 0.15s ease;
-}
-
-.quick-chip:hover {
-  border-color: var(--accent);
-  background: #ffffff;
-  color: var(--accent);
 }
 
 /* Trust Strip & Shortlist Reminder */

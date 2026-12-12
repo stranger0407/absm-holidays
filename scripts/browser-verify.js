@@ -114,7 +114,22 @@ try {
   );
   report.viewports.push({ width: 1440, ...scroll1440 });
 
-  // Verify 10 Domestic + 16 International + 8 services
+  // Verify updated hero headline, tour types text, absence of "Popular in India" strip, and 10 Domestic + 16 International counts
+  const heroText = await page.locator('.hero-section').innerText();
+  assert.ok(heroText.includes('India & International'));
+  for (const tourType of [
+    'Family Tour',
+    'Group Tour',
+    'Honeymoon Tour',
+    'Corporate Tour',
+    'Education Tour',
+    'Customize Tour',
+  ]) {
+    assert.ok(heroText.includes(tourType), `Missing tour type in hero: ${tourType}`);
+  }
+  assert.equal(await page.locator('.quick-links-bar').count(), 0);
+  assert.equal(await page.getByText('Popular in India').count(), 0);
+
   const finderTabsText = await page.locator('.finder-card').innerText();
   assert.ok(finderTabsText.includes('10') && finderTabsText.includes('16'));
   report.checks.push('Homepage shows 10 India and 16 International counts');
@@ -173,7 +188,7 @@ try {
   await page.fill('#inq-phone', '+91 98765 43210');
   await page.check('.consent-row input[type="checkbox"]');
   await page.click('button:has-text("Send personal quote request")');
-  await page.waitForSelector('text=Inquiry saved for Sarfaraj Patel');
+  await page.waitForSelector('text=Inquiry saved for Sarfaraj Patel (Imran)');
   report.checks.push('Public inquiry submission succeeds with Kerala preselected');
 
   // Owner workspace login, status change, draft->publish->edit, service edit + image upload
@@ -181,7 +196,7 @@ try {
   await page.fill('#admin-user', 'sarfaraj');
   await page.fill('#admin-pass', 'VerifyBrowserPass123!');
   await page.click('button:has-text("Sign in")');
-  await page.waitForSelector('text=Welcome, Sarfaraj Patel');
+  await page.waitForSelector('text=Welcome, Sarfaraj Patel (Imran)');
   await page.screenshot({ path: 'docs/preview-admin-1440.png', fullPage: false });
 
   await page.click('button:has-text("Inquiries")');

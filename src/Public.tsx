@@ -94,9 +94,6 @@ export function HomePage({
     navigate(`/destinations?${params.toString()}`);
   };
 
-  const quickDomestic = ['Kashmir', 'Kerala', 'Rajasthan', 'Goa'];
-  const quickInternational = ['Dubai', 'Maldives', 'Thailand', 'Japan'];
-
   const faqs = [
     {
       q: 'Why do itineraries show routes and durations instead of instant checkout prices?',
@@ -112,7 +109,7 @@ export function HomePage({
     },
     {
       q: 'How quickly will I hear back after sending an enquiry?',
-      a: 'Every enquiry goes directly to Sarfaraj Patel, with a personal reply on phone or WhatsApp typically within a few working hours.',
+      a: `Every enquiry goes directly to ${settings.ownerName}, with a personal reply on phone or WhatsApp typically within a few working hours.`,
     },
   ];
 
@@ -126,8 +123,13 @@ export function HomePage({
               <h1 className="hero-headline">
                 Holidays, planned
                 <br />
-                <em>around you.</em>
+                <em>around you</em>
+                <span className="hero-headline-region">India &amp; International</span>
               </h1>
+              <p className="hero-tour-types">
+                Family Tour · Group Tour · Honeymoon Tour · Corporate Tour · Education Tour ·
+                Customize Tour
+              </p>
               <p className="lead-copy hero-lead">{settings.heroLead}</p>
 
               <div className="hero-actions">
@@ -270,28 +272,6 @@ export function HomePage({
                 <span>Find holidays</span>
               </button>
             </form>
-
-            <div className="quick-links-bar">
-              <span style={{ fontWeight: 600 }}>
-                Popular {finderTab === 'Domestic' ? 'in India' : 'international'}:
-              </span>
-              {(finderTab === 'Domestic' ? quickDomestic : quickInternational).map((dest) => {
-                const match = packages.find(
-                  (p) => p.destination.toLowerCase() === dest.toLowerCase(),
-                );
-                return (
-                  <Link
-                    key={dest}
-                    to={
-                      match ? `/package/${match.id}` : `/destinations?q=${encodeURIComponent(dest)}`
-                    }
-                    className="quick-chip"
-                  >
-                    {dest}
-                  </Link>
-                );
-              })}
-            </div>
           </div>
 
           <div className="trust-strip" aria-label="Planning highlights">

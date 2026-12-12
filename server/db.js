@@ -192,6 +192,7 @@ export function ensureSeeded(db) {
         "INSERT OR REPLACE INTO meta (key, value) VALUES ('migrated_service_images_v2', '1')",
       ).run();
       db.prepare("INSERT OR REPLACE INTO meta (key, value) VALUES ('migrated_copy_v2', '1')").run();
+      db.prepare("INSERT OR REPLACE INTO meta (key, value) VALUES ('migrated_copy_v3', '1')").run();
       db.exec('COMMIT');
     } catch (err) {
       db.exec('ROLLBACK');
@@ -254,6 +255,26 @@ export function ensureSeeded(db) {
       oldStory,
     );
     db.prepare("INSERT OR REPLACE INTO meta (key, value) VALUES ('migrated_copy_v2', '1')").run();
+  }
+
+  const migratedCopyV3 = db.prepare("SELECT value FROM meta WHERE key = 'migrated_copy_v3'").get();
+  if (!migratedCopyV3) {
+    db.prepare('UPDATE settings SET value = ? WHERE key = ? AND value = ?').run(
+      INITIAL_SETTINGS.ownerName,
+      'ownerName',
+      'Sarfaraj Patel',
+    );
+    db.prepare('UPDATE settings SET value = ? WHERE key = ? AND value = ?').run(
+      INITIAL_SETTINGS.ownerStory,
+      'ownerStory',
+      'Every trip at ABSM Holidays is planned personally by Sarfaraj Patel—from route pacing and verified stays to flights, visas, and travel insurance—so everything is settled cleanly in one conversation before you travel.',
+    );
+    db.prepare('UPDATE settings SET value = ? WHERE key = ? AND value = ?').run(
+      INITIAL_SETTINGS.heroLead,
+      'heroLead',
+      "A family break in Kashmir. A quiet week in the Maldives. Wherever you're going, we bring the route, stays and details together.",
+    );
+    db.prepare("INSERT OR REPLACE INTO meta (key, value) VALUES ('migrated_copy_v3', '1')").run();
   }
 }
 

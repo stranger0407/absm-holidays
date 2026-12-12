@@ -101,7 +101,7 @@ test('ABSM Holidays API: catalog, Kerala fidelity, inquiry flow, auth, uploads, 
     assert.equal(bootData.packages.filter((p) => p.category === 'Domestic').length, 10);
     assert.equal(bootData.packages.filter((p) => p.category === 'International').length, 16);
     assert.equal(bootData.services.length, 8);
-    assert.equal(bootData.settings.ownerName, 'Sarfaraj Patel');
+    assert.equal(bootData.settings.ownerName, 'Sarfaraj Patel (Imran)');
     assert.equal(bootData.settings.email, 'absmholidays@gmail.com');
 
     // 2. Kerala fidelity check

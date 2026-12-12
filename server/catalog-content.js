@@ -1940,7 +1940,7 @@ export const INITIAL_SERVICES = [
 export const INITIAL_SETTINGS = {
   businessName: 'ABSM Holidays',
   tagline: 'Travel Beyond Expectations',
-  ownerName: 'Sarfaraj Patel',
+  ownerName: 'Sarfaraj Patel (Imran)',
   ownerRole: 'Founder & Lead Travel Planner',
   phoneDisplay: '+91 99243 44033',
   phoneHref: '+919924344033',
@@ -1950,9 +1950,9 @@ export const INITIAL_SETTINGS = {
   officeHours: 'Monday to Saturday, 9:30 AM – 8:00 PM IST',
   heroOverline: 'ABSM HOLIDAYS · INDIA & BEYOND',
   heroLead:
-    "A family break in Kashmir. A quiet week in the Maldives. Wherever you're going, we bring the route, stays and details together.",
+    'Thoughtfully crafted holidays across India and worldwide—stays, transfers, flights, and visas arranged around your dates and travel comfort.',
   ownerStory:
-    'Every trip at ABSM Holidays is planned personally by Sarfaraj Patel—from route pacing and verified stays to flights, visas, and travel insurance—so everything is settled cleanly in one conversation before you travel.',
+    'Every trip at ABSM Holidays is planned personally by Sarfaraj Patel (Imran)—from route pacing and verified stays to flights, visas, and travel insurance—so everything is settled cleanly in one conversation before you travel.',
   responsePromise:
     'Share your destination and travel month—Sarfaraj replies personally on phone or WhatsApp within a few hours.',
   imageDisclosure:

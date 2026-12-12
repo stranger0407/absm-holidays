@@ -70,7 +70,7 @@ export function QuoteForm({
       return;
     }
     if (!consent) {
-      setError('Please tick the confirmation box so Sarfaraj Patel can contact you.');
+      setError(`Please tick the confirmation box so ${settings.ownerName} can contact you.`);
       return;
     }
 

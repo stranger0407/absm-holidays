@@ -1,12 +1,12 @@
 # ABSM Holidays
 
-**Travel Beyond Expectations** — Personalised domestic and international holiday planning led by **Sarfaraj Patel**.
+**Travel Beyond Expectations** — Personalised domestic and international holiday planning led by **Sarfaraj Patel (Imran)**.
 
 This repository contains the full-stack customer storefront, SQLite database layer, API server, private owner workspace (`/admin`), tests, Docker configuration, and operational guides for **ABSM Holidays**.
 
 ## Contact & Positioning
 
-- **Owner:** Sarfaraj Patel
+- **Owner:** Sarfaraj Patel (Imran)
 - **Phone & WhatsApp:** `+91 99243 44033` (`https://wa.me/919924344033`)
 - **Email:** `absmholidays@gmail.com`
 - **Experience:** Inquiry-led itinerary browsing, personal shortlist saving (`localStorage['absm-saved-trips']`), and direct quote submission — with no online prices, automated checkout, or customer accounts.
