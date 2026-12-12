@@ -127,6 +127,7 @@ try {
   ]) {
     assert.ok(heroText.includes(tourType), `Missing tour type in hero: ${tourType}`);
   }
+  assert.equal(await page.locator('.hero-lead').count(), 0);
   assert.equal(await page.locator('.quick-links-bar').count(), 0);
   assert.equal(await page.getByText('Popular in India').count(), 0);
 

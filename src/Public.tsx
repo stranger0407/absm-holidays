@@ -130,7 +130,6 @@ export function HomePage({
                 Family Tour · Group Tour · Honeymoon Tour · Corporate Tour · Education Tour ·
                 Customize Tour
               </p>
-              <p className="lead-copy hero-lead">{settings.heroLead}</p>
 
               <div className="hero-actions">
                 <Link to="/destinations" className="btn btn-primary">
