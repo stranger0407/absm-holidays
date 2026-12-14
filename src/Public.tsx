@@ -29,6 +29,145 @@ import {
 } from './lib.ts';
 import { QuoteForm } from './QuoteForm.tsx';
 
+const HERO_TOUR_TYPES = [
+  { id: 'family', label: 'Family Tour', color: '#f00f57' },
+  { id: 'group', label: 'Group Tour', color: '#da1b12' },
+  { id: 'honeymoon', label: 'Honeymoon Tour', color: '#319305' },
+  { id: 'corporate', label: 'Corporate Tour', color: '#0453b8' },
+  { id: 'education', label: 'Education Tour', color: '#fc6d05' },
+  { id: 'customize', label: 'Customize Tour', color: '#9e1e99' },
+] as const;
+
+type HeroTourId = (typeof HERO_TOUR_TYPES)[number]['id'];
+
+function TourBadgeIcon({ id }: { id: HeroTourId }) {
+  const halo = {
+    stroke: 'var(--bg)',
+    strokeWidth: 2.3,
+    strokeLinejoin: 'round' as const,
+    strokeLinecap: 'round' as const,
+    paintOrder: 'stroke fill' as const,
+  };
+
+  switch (id) {
+    case 'family':
+      return (
+        <svg viewBox="0 0 44 30" width="40" height="27" fill="none" aria-hidden="true">
+          <g fill="currentColor" {...halo}>
+            <circle cx="9.5" cy="5.5" r="3" />
+            <path d="M4.5 13.5 C4.5 10.8 6.7 9.5 9.5 9.5 C12.3 9.5 14.5 10.8 14.5 13.5 L13.8 20.5 H12.4 V28 H6.6 V20.5 H5.2 Z" />
+            <circle cx="34.5" cy="5.5" r="3" />
+            <path d="M29.5 13.5 C29.5 10.8 31.7 9.5 34.5 9.5 C37.3 9.5 39.5 10.8 39.5 13.5 L38.8 20.5 H37.4 V28 H31.6 V20.5 H30.2 Z" />
+            <circle cx="22" cy="10.2" r="2.5" />
+            <path d="M17.2 15.2 C17.8 13.8 19.6 13.4 22 13.4 C24.4 13.4 26.2 13.8 26.8 15.2 L25.8 20.8 H24.5 V28 H19.5 V20.8 H18.2 Z" />
+          </g>
+        </svg>
+      );
+    case 'group':
+      return (
+        <svg viewBox="0 0 44 28" width="38" height="24" fill="none" aria-hidden="true">
+          <g fill="currentColor" {...halo}>
+            <circle cx="11" cy="8.2" r="3.5" />
+            <path d="M4 23.5 C4 17.8 7 14 11 14 C15 14 18 17.8 18 23.5 Z" />
+            <circle cx="33" cy="8.2" r="3.5" />
+            <path d="M26 23.5 C26 17.8 29 14 33 14 C37 14 40 17.8 40 23.5 Z" />
+            <circle cx="22" cy="6.5" r="4.2" />
+            <path d="M13 25.5 C13 18.2 17 13.5 22 13.5 C27 13.5 31 18.2 31 25.5 Z" />
+          </g>
+        </svg>
+      );
+    case 'honeymoon':
+      return (
+        <svg viewBox="0 0 36 30" width="32" height="27" fill="none" aria-hidden="true">
+          <path
+            d="M18 26.5 C18 26.5 4.5 18.5 4.5 9.8 C4.5 5.6 7.8 2.8 11.6 2.8 C14.4 2.8 16.7 4.4 18 6.6 C19.3 4.4 21.6 2.8 24.4 2.8 C28.2 2.8 31.5 5.6 31.5 9.8 C31.5 18.5 18 26.5 18 26.5 Z"
+            fill="var(--bg)"
+            stroke="currentColor"
+            strokeWidth="2.8"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+    case 'corporate':
+      return (
+        <svg viewBox="0 0 36 30" width="32" height="27" fill="none" aria-hidden="true">
+          <path
+            d="M13.2 8.5 V5.8 C13.2 4.3 14.3 3.4 15.8 3.4 H20.2 C21.7 3.4 22.8 4.3 22.8 5.8 V8.5"
+            stroke="var(--bg)"
+            strokeWidth="5"
+            strokeLinecap="round"
+          />
+          <path
+            d="M13.2 8.5 V5.8 C13.2 4.3 14.3 3.4 15.8 3.4 H20.2 C21.7 3.4 22.8 4.3 22.8 5.8 V8.5"
+            stroke="currentColor"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+          <rect x="4" y="8" width="28" height="19" rx="3" fill="currentColor" {...halo} />
+          <path
+            d="M4.8 14.2 Q18 18 31.2 14.2"
+            stroke="var(--bg)"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
+          <rect x="15.5" y="13.5" width="5" height="4" rx="1" fill="var(--bg)" />
+          <rect x="16.8" y="14.5" width="2.4" height="2" rx="0.4" fill="currentColor" />
+        </svg>
+      );
+    case 'education':
+      return (
+        <svg viewBox="0 0 40 30" width="36" height="27" fill="none" aria-hidden="true">
+          <g fill="currentColor" {...halo}>
+            <path d="M20 3.5 L36.5 10.5 L20 17.5 L3.5 10.5 Z" />
+            <path d="M10.5 15.2 V21.8 C10.5 24.4 14.8 26.2 20 26.2 C25.2 26.2 29.5 24.4 29.5 21.8 V15.2 L20 19.2 Z" />
+          </g>
+          <path d="M7 12.2 V21.8" stroke="var(--bg)" strokeWidth="3.8" strokeLinecap="round" />
+          <path d="M7 12.2 V21.8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <circle
+            cx="7"
+            cy="22.8"
+            r="2.2"
+            fill="currentColor"
+            stroke="var(--bg)"
+            strokeWidth="1.2"
+          />
+        </svg>
+      );
+    case 'customize':
+      return (
+        <svg viewBox="0 0 38 28" width="34" height="25" fill="none" aria-hidden="true">
+          <g stroke="var(--bg)" strokeWidth="5.2" strokeLinecap="round">
+            <line x1="5" y1="6" x2="33" y2="6" />
+            <line x1="5" y1="14" x2="33" y2="14" />
+            <line x1="5" y1="22" x2="33" y2="22" />
+          </g>
+          <g stroke="currentColor" strokeWidth="2.8" strokeLinecap="round">
+            <line x1="5" y1="6" x2="33" y2="6" />
+            <line x1="5" y1="14" x2="33" y2="14" />
+            <line x1="5" y1="22" x2="33" y2="22" />
+          </g>
+          <circle cx="26" cy="6" r="3.6" fill="var(--bg)" stroke="currentColor" strokeWidth="2.4" />
+          <circle
+            cx="12"
+            cy="14"
+            r="3.6"
+            fill="var(--bg)"
+            stroke="currentColor"
+            strokeWidth="2.4"
+          />
+          <circle
+            cx="21"
+            cy="22"
+            r="3.6"
+            fill="var(--bg)"
+            stroke="currentColor"
+            strokeWidth="2.4"
+          />
+        </svg>
+      );
+  }
+}
+
 function matchesMoodFilter(pkg: HolidayPackage, moodParam: string, moods: TravelMood[]): boolean {
   if (!moodParam) return true;
   const group = moods.find(
@@ -124,12 +263,75 @@ export function HomePage({
                 Holidays, planned
                 <br />
                 <em>around you</em>
-                <span className="hero-headline-region">India &amp; International</span>
+                <span className="hero-headline-region">
+                  <span className="hero-region-wrap">
+                    <span>India &amp; International</span>
+                    <svg
+                      className="hero-flight-trail"
+                      viewBox="0 0 140 72"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        fill="currentColor"
+                        d="M2 68 C42 62 74 49 102 28 L104.5 31 C75 53 42 65 2 68 Z"
+                      />
+                      <g transform="translate(117 19) rotate(-32) scale(1.22)">
+                        <path
+                          fill="currentColor"
+                          d="M14 0 C14 1.6 11.5 2.4 8 2.4 L3 2.4 L-3.2 12.8 L-6.8 12.8 L-2 2.4 L-8 1.9 L-12 6.8 L-14.3 6.8 L-11.5 0 L-14.3 -6.8 L-12 -6.8 L-8 -1.9 L-2 -2.4 L-6.8 -12.8 L-3.2 -12.8 L3 -2.4 L8 -2.4 C11.5 -2.4 14 -1.6 14 0 Z"
+                        />
+                      </g>
+                    </svg>
+                  </span>
+                </span>
               </h1>
-              <p className="hero-tour-types">
-                Family Tour · Group Tour · Honeymoon Tour · Corporate Tour · Education Tour ·
-                Customize Tour
+              <p className="hero-intro-quote">
+                From breathtaking destinations across India to extraordinary journeys around the
+                world, we turn your travel dreams into unforgettable experiences with{' '}
+                <strong className="hero-intro-brand">ABSM Holidays !!!</strong>
               </p>
+
+              <div className="hero-tour-badges" aria-label="Tour types we plan">
+                {HERO_TOUR_TYPES.map((tour, index) => (
+                  <Link
+                    key={tour.id}
+                    to={`/contact?interest=${encodeURIComponent(tour.label)}`}
+                    className="hero-tour-badge"
+                    style={{ color: tour.color }}
+                  >
+                    <span className="hero-tour-badge-icon">
+                      <TourBadgeIcon id={tour.id} />
+                    </span>
+                    <span className="hero-tour-badge-pill">
+                      <svg
+                        className={`hero-tour-badge-brush${index % 2 === 1 ? ' is-flipped' : ''}`}
+                        viewBox="0 0 220 76"
+                        preserveAspectRatio="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          fill="currentColor"
+                          d="M28 7 C74 3 146 3 192 7 C202 8 209 10 212 13 L205 15 L215 19 L208 22 L217 26 L210 30 L218 35 L211 39 L217 44 L209 48 L215 53 L207 57 L212 62 C206 67 198 69 188 70 C142 73 78 73 32 70 C20 69 12 67 8 63 L14 59 L5 55 L11 50 L3 45 L10 40 L2 35 L10 30 L3 25 L12 21 L6 16 L14 13 C17 10 21 8 28 7 Z"
+                        />
+                      </svg>
+                      <span className="hero-tour-badge-label">{tour.label}</span>
+                    </span>
+                  </Link>
+                ))}
+              </div>
+
+              <svg
+                className="hero-blue-wave"
+                viewBox="0 0 420 18"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  fill="currentColor"
+                  d="M2 14 C72 3 162 2 246 8 C316 12.5 370 3.5 418 10.5 C370 10.5 316 17.5 246 14.5 C162 10.5 72 11 2 14 Z"
+                />
+              </svg>
 
               <div className="hero-actions">
                 <Link to="/destinations" className="btn btn-primary">

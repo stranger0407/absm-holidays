@@ -1,4 +1,5 @@
 @import '@fontsource-variable/dm-sans';
+@import '@fontsource-variable/dm-sans/wght-italic.css';
 @import '@fontsource/dm-serif-display/400.css';
 @import '@fontsource/dm-serif-display/400-italic.css';
 
@@ -474,12 +475,123 @@ textarea {
   color: var(--olive);
 }
 
-.hero-tour-types {
-  margin: 0 0 24px;
+.hero-region-wrap {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.hero-flight-trail {
+  position: absolute;
+  left: calc(100% - 32px);
+  bottom: -12px;
+  width: clamp(82px, 21vw, 126px);
+  height: auto;
+  color: #f15a16;
+  pointer-events: none;
+}
+
+.hero-intro-quote {
+  position: relative;
+  margin: 0 0 18px;
+  padding-left: 15px;
+  font-family: var(--font-sans);
   font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1.55;
   color: var(--olive);
+  max-width: 34rem;
+}
+
+.hero-intro-quote::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 3px;
+  bottom: 3px;
+  width: 4px;
+  border-radius: 999px;
+  background: #f49513;
+}
+
+.hero-intro-brand {
+  font-weight: 800;
+  font-style: italic;
+  color: var(--ink);
+}
+
+.hero-tour-badges {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 8px;
+  margin: 0;
+}
+
+.hero-tour-badge {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 15px;
+  transition: transform 0.16s ease;
+}
+
+.hero-tour-badge:hover {
+  transform: translateY(-2px);
+}
+
+.hero-tour-badge-icon {
+  position: absolute;
+  top: 1px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.hero-tour-badge-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 14px;
+}
+
+.hero-tour-badge-brush {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-tour-badge-brush.is-flipped {
+  transform: scaleX(-1);
+}
+
+.hero-tour-badge-label {
+  position: relative;
+  z-index: 1;
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.hero-blue-wave {
+  display: block;
+  width: 100%;
+  height: 15px;
+  margin: 12px 0 18px;
+  color: #0b4b9b;
+  pointer-events: none;
 }
 
 /* Compact Page Header for Interior Routes */
@@ -1869,6 +1981,10 @@ textarea {
     justify-content: center;
     padding: 9px 10px;
   }
+
+  .hero-tour-badge-pill {
+    padding: 9px 10px;
+  }
 }
 
 @media (max-width: 370px) {
@@ -1884,6 +2000,19 @@ textarea {
 
   .hero-headline {
     font-size: 2.25rem;
+  }
+
+  .hero-tour-badges {
+    gap: 8px 4px;
+  }
+
+  .hero-tour-badge-pill {
+    min-height: 46px;
+    padding: 8px 10px;
+  }
+
+  .hero-tour-badge-label {
+    font-size: 0.72rem;
   }
 
   .hero-actions .btn {

@@ -114,9 +114,11 @@ try {
   );
   report.viewports.push({ width: 1440, ...scroll1440 });
 
-  // Verify updated hero headline, tour types text, absence of "Popular in India" strip, and 10 Domestic + 16 International counts
+  // Verify updated hero headline, intro sentence, tour types badges, absence of "Popular in India" strip, and 10 Domestic + 16 International counts
   const heroText = await page.locator('.hero-section').innerText();
   assert.ok(heroText.includes('India & International'));
+  assert.ok(heroText.includes('From breathtaking destinations across India'));
+  assert.ok(heroText.includes('ABSM Holidays !!!'));
   for (const tourType of [
     'Family Tour',
     'Group Tour',
@@ -127,6 +129,7 @@ try {
   ]) {
     assert.ok(heroText.includes(tourType), `Missing tour type in hero: ${tourType}`);
   }
+  assert.equal(await page.locator('.hero-tour-badge').count(), 6);
   assert.equal(await page.locator('.hero-lead').count(), 0);
   assert.equal(await page.locator('.quick-links-bar').count(), 0);
   assert.equal(await page.getByText('Popular in India').count(), 0);
