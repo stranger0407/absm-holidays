@@ -493,14 +493,17 @@ textarea {
 
 .hero-intro-quote {
   position: relative;
+  width: 100%;
   margin: 0 0 18px;
   padding-left: 15px;
   font-family: var(--font-sans);
   font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1.55;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: none;
   color: var(--olive);
-  max-width: 34rem;
 }
 
 .hero-intro-quote::before {

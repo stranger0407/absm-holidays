@@ -190,15 +190,15 @@ export async function createApp({
   trustProxy = process.env.TRUST_PROXY === '1',
   rateLimits = true,
 } = {}) {
-  const storage = openDatabase({ dataDir, dbPath, uploadsDir });
-  const { db } = storage;
-  const app = express();
-
   const origin = new URL(appOrigin).origin;
   const isHttps = origin.startsWith('https://');
   if (production && !isHttps && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
     throw new Error('Production APP_ORIGIN must use HTTPS.');
   }
+
+  const storage = openDatabase({ dataDir, dbPath, uploadsDir });
+  const { db } = storage;
+  const app = express();
 
   const bootstrapResult = bootstrapAdminUser(db, { dataDir: storage.dataDir, production });
   if (bootstrapResult?.source === 'dev-generated') {
